@@ -1,14 +1,44 @@
+import { useEffect, useRef, useState } from 'react';
 import {
   ArrowRight,
   BookOpen,
+  Check,
   Compass,
+  Copy,
   Linkedin,
+  Monitor,
 } from 'lucide-react';
 import { CURRICULUM_PARTS } from '../app/curriculum';
 import { RouteLink } from '../app/router';
 import { HeroEvolutionPreview } from '../components/viz3d/HeroEvolutionPreview';
 
 export function LandingPage() {
+  const [copied, setCopied] = useState(false);
+  const copyTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current !== null) {
+        window.clearTimeout(copyTimerRef.current);
+      }
+    };
+  }, []);
+
+  const handleCopyLink = async () => {
+    try {
+      await navigator.clipboard.writeText(window.location.href);
+      setCopied(true);
+      if (copyTimerRef.current !== null) {
+        window.clearTimeout(copyTimerRef.current);
+      }
+      copyTimerRef.current = window.setTimeout(() => {
+        setCopied(false);
+      }, 2000);
+    } catch {
+      // Clipboard API unavailable (e.g. non-secure context)
+    }
+  };
+
   const scrollToMap = () => {
     const el = document.getElementById('evolution-map');
     el?.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -27,6 +57,39 @@ export function LandingPage() {
         />
 
         <div className="relative mx-auto max-w-7xl px-4 pt-6 pb-10 sm:px-6 lg:pb-12">
+          {/* Desktop Recommendation Banner (mobile & tablet only) */}
+          <div className="mb-6 flex flex-col gap-2.5 rounded-xl border border-amber-400/30 bg-amber-500/10 px-3.5 py-3 text-xs text-amber-100 sm:flex-row sm:items-center sm:justify-between lg:hidden">
+            <div className="flex items-start gap-2.5 sm:items-center">
+              <Monitor
+                className="mt-0.5 h-4 w-4 shrink-0 text-amber-300 sm:mt-0"
+                aria-hidden="true"
+              />
+              <p className="leading-relaxed text-amber-100/95">
+                <span className="font-semibold text-amber-200">
+                  Best viewed on a laptop or desktop.
+                </span>{' '}
+                Interactive 3D scenes and side-by-side comparisons work best on larger screens.
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={handleCopyLink}
+              className="inline-flex shrink-0 items-center justify-center gap-1.5 self-start rounded-lg border border-amber-400/30 bg-amber-500/15 px-2.5 py-1.5 text-xs font-semibold text-amber-200 transition-colors hover:bg-amber-500/25 sm:self-auto"
+            >
+              {copied ? (
+                <>
+                  <Check className="h-3.5 w-3.5 text-emerald-300" />
+                  <span className="text-emerald-200">Copied</span>
+                </>
+              ) : (
+                <>
+                  <Copy className="h-3.5 w-3.5" />
+                  <span>Copy link</span>
+                </>
+              )}
+            </button>
+          </div>
+
           <div className="grid items-center gap-10 lg:grid-cols-12">
             {/* Left Copy */}
             <div className="lg:col-span-6 space-y-6">
