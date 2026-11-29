@@ -1,0 +1,95 @@
+{
+  "model": {
+    "name": "GPT-2 Small (124M)",
+    "vocabSize": 50257,
+    "dModel": 768,
+    "nLayers": 12,
+    "nHeads": 12,
+    "dHead": 64,
+    "dFf": 3072
+  },
+  "prompts": [
+    {
+      "id": "pronoun-resolution",
+      "initialText": "The tiny grasshopper couldn't escape the birdhouse because it",
+      "finalText": "The tiny grasshopper couldn't escape the birdhouse because it was too small.",
+      "generatedTokens": [
+        " was",
+        " too",
+        " small",
+        "."
+      ],
+      "stepCount": 4,
+      "highlightLayer": 4,
+      "highlightHead": 3,
+      "defaultTemperature": 1,
+      "defaultTopK": 15,
+      "file": "data/prompts/pronoun-resolution.json",
+      "title": "Subwords & Pronouns",
+      "subtitle": "How BPE splits compound words and Self-Attention resolves \"it\"",
+      "learningGoal": "Watch \"grasshopper\" (3 pieces), \"couldn't\" (2), and \"birdhouse\" (2) split in Step 01, then see how \"it\" resolves back to the tiny grasshopper to generate \"was too small.\""
+    },
+    {
+      "id": "fact-recall",
+      "initialText": "The Eiffel Tower is located in the city of",
+      "finalText": "The Eiffel Tower is located in the city of Paris, France.\n",
+      "generatedTokens": [
+        " Paris",
+        ",",
+        " France",
+        ".",
+        "\\n"
+      ],
+      "stepCount": 5,
+      "highlightLayer": 3,
+      "highlightHead": 2,
+      "defaultTemperature": 1,
+      "defaultTopK": 15,
+      "file": "data/prompts/fact-recall.json",
+      "title": "Fact Recall",
+      "subtitle": "How factual knowledge (\"Paris\") surfaces across late FFN layers",
+      "learningGoal": "Notice how early layers only guess generic grammar (\"the\"), while late Attention + FFN layers surface \"Paris\" as the #1 prediction."
+    },
+    {
+      "id": "creative-story",
+      "initialText": "Once upon a time, there was a little",
+      "finalText": "Once upon a time, there was a little man named Gilden",
+      "generatedTokens": [
+        " man",
+        " named",
+        " G",
+        "ild",
+        "en"
+      ],
+      "stepCount": 5,
+      "highlightLayer": 2,
+      "highlightHead": 8,
+      "defaultTemperature": 0.85,
+      "defaultTopK": 12,
+      "file": "data/prompts/creative-story.json",
+      "title": "Creative Sampling",
+      "subtitle": "How Temperature, Top-K, and Top-P shape open-ended storytelling",
+      "learningGoal": "In an open-ended prompt with many plausible continuations (\"girl\", \"boy\", \"house\", \"bird\"), drag Temperature in Step 07 to flatten or sharpen the probability towers."
+    },
+    {
+      "id": "pattern-induction",
+      "initialText": "1, 2, 3, 4,",
+      "finalText": "1, 2, 3, 4, 5, 6,",
+      "generatedTokens": [
+        " 5",
+        ",",
+        " 6",
+        ","
+      ],
+      "stepCount": 4,
+      "highlightLayer": 7,
+      "highlightHead": 11,
+      "defaultTemperature": 1,
+      "defaultTopK": 15,
+      "file": "data/prompts/pattern-induction.json",
+      "title": "Pattern Induction",
+      "subtitle": "How induction heads spot sequential patterns to continue counting",
+      "learningGoal": "See how the model alternates between numbers and commas across autoregressive steps to reliably continue \"5\", \",\", \"6\", \",\"."
+    }
+  ]
+}
