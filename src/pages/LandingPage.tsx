@@ -297,7 +297,7 @@ export function LandingPage() {
       <footer className="border-t border-slate-800/80 bg-slate-950/60">
         <div className="mx-auto flex max-w-7xl items-center justify-center gap-6 px-4 py-6 text-sm text-slate-300 sm:px-6">
           <a
-            href="https://jiminelee.github.io/blog/"
+            href="https://blog.jiminl.com/"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-1.5 text-slate-300 transition-colors hover:text-indigo-300"
